@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookBridge | Book Exchange</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">B</span> BookBridge</a>
+    <nav><a href="#explore">Explore</a><a href="#how">How it works</a><a href="#mybooks">My Books</a></nav>
+    <button class="primary small" id="addBookTop">+ Add a Book</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">READ • SHARE • REPEAT</span>
+        <h1>One book can<br><span>open many doors.</span></h1>
+        <p>Give your books a new chapter. Discover stories, share knowledge, and exchange books with your student community.</p>
+        <div class="hero-actions"><a class="primary" href="#explore">Explore Books</a><button class="secondary" id="addBookHero">List a Book</button></div>
+        <div class="stats"><div><strong id="bookCount">0</strong><small>Books listed</small></div><div><strong id="requestCount">0</strong><small>Exchange requests</small></div><div><strong>100%</strong><small>Community powered</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="book book-one"><b>THE</b><strong>ART OF<br>LEARNING</strong><small>GROW EVERY DAY</small></div>
+        <div class="book book-two"><b>YOUR NEXT</b><strong>GREAT<br>STORY</strong><small>IS WAITING</small></div>
+        <div class="book book-three"><b>KNOWLEDGE</b><strong>SHARED<br>IS POWER</strong><small>BOOKBRIDGE</small></div>
+        <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY SHELF</span><h2>Explore available books</h2><p>Find something worth reading next.</p></div><span class="book-total" id="visibleCount">0 books</span></div>
+      <div class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by book title, author or owner..."></div>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Technology</option><option>Science</option><option>Literature</option><option>Business</option><option>Self-help</option><option>Other</option></select>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>📚</div><h3>No books found</h3><p>Try another search or add the first book in this category.</p></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <span class="eyebrow">SIMPLE BY DESIGN</span><h2>How BookBridge works</h2>
+      <div class="steps">
+        <article><span class="step-number">01</span><div class="step-icon">📖</div><h3>List your book</h3><p>Add the book title, author, category and your contact details.</p></article>
+        <article><span class="step-number">02</span><div class="step-icon">🔎</div><h3>Discover a read</h3><p>Search the community shelf and find a book you would love.</p></article>
+        <article><span class="step-number">03</span><div class="step-icon">🤝</div><h3>Send a request</h3><p>Request an exchange and coordinate directly with the book owner.</p></article>
+      </div>
+    </section>
+
+    <section class="section my-section" id="mybooks">
+      <div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>My bookshelf</h2><p>Books you listed and requests you sent on this device.</p></div></div>
+      <div class="activity-grid"><div class="activity-card"><h3>My listed books</h3><div id="myBookList" class="activity-list"></div></div><div class="activity-card"><h3>My exchange requests</h3><div id="myRequestList" class="activity-list"></div></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">B</span> BookBridge</a><p>Good books deserve more than one reader.</p><small>© 2026 BookBridge · Student book exchange concept</small></footer>
+
+  <dialog id="bookDialog">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">COMMUNITY CONTRIBUTION</span><h2>List a book</h2></div><button type="button" class="close" data-close="bookDialog">×</button></div>
+      <label>Book title<input name="title" required maxlength="70" placeholder="e.g. Introduction to Algorithms"></label>
+      <label>Author<input name="author" required maxlength="60" placeholder="Author name"></label>
+      <div class="form-row"><label>Category<select name="category" required><option value="">Choose category</option><option>Technology</option><option>Science</option><option>Literature</option><option>Business</option><option>Self-help</option><option>Other</option></select></label><label>Book condition<select name="condition"><option>Like new</option><option>Good</option><option>Used</option></select></label></div>
+      <label>Your name<input name="owner" required maxlength="40" placeholder="Your name"></label>
+      <label>Contact email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Short note<textarea name="note" rows="2" maxlength="140" placeholder="Add edition details or exchange preferences (optional)"></textarea></label>
+      <button class="primary full" type="submit">Add to community shelf</button>
+    </form>
+  </dialog>
+
+  <dialog id="requestDialog">
+    <form id="requestForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">CONNECT WITH A READER</span><h2>Request this book</h2></div><button type="button" class="close" data-close="requestDialog">×</button></div>
+      <p class="request-book-name" id="requestBookName"></p>
+      <input type="hidden" name="bookId">
+      <label>Your name<input name="requester" required maxlength="40" placeholder="Your name"></label>
+      <label>Your email<input name="requesterEmail" type="email" required placeholder="you@example.com"></label>
+      <label>Message<textarea name="message" rows="3" maxlength="180" placeholder="Hi! I am interested in exchanging this book..."></textarea></label>
+      <button class="primary full" type="submit">Send exchange request</button>
+      <p class="fine-print">Demo note: this saves a request in this browser. It does not send an email.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
